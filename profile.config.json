@@ -9,13 +9,13 @@
     "TuananhDo0308/factory",
     "TuananhDo0308/web-mirror-studio",
     "TuananhDo0308/storybook-illustration-platform",
-    "TuananhDo0308/RevealAR"
+    "TuananhDo0308/TuananhDo_Portfolio"
   ],
   "more": [
     "TuananhDo0308/ar-spatial-cards",
-    "TuananhDo0308/TuananhDo_Portfolio",
     "TuananhDo0308/support-chat-rag",
-    "TuananhDo0308/chat-app-nodejs"
+    "TuananhDo0308/chat-app-nodejs",
+    "TuananhDo0308/nutrition-app-mobile"
   ],
   "links": [
     { "label": "github.com/TuananhDo0308", "url": "https://github.com/TuananhDo0308" },
