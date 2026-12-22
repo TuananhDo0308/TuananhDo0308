@@ -1,0 +1,24 @@
+{
+  "username": "TuananhDo0308",
+  "profile": {
+    "name": "Anh Do Tran Tuan",
+    "intro": "Final-year IT student @HCMUE. Building with JS, React, Next.js, Spring Boot & AI agents.",
+    "closing": "Building products, AI workflows, and web experiences."
+  },
+  "featured": [
+    "TuananhDo0308/factory",
+    "TuananhDo0308/web-mirror-studio",
+    "TuananhDo0308/storybook-illustration-platform",
+    "TuananhDo0308/RevealAR"
+  ],
+  "more": [
+    "TuananhDo0308/ar-spatial-cards",
+    "TuananhDo0308/TuananhDo_Portfolio",
+    "TuananhDo0308/support-chat-rag",
+    "TuananhDo0308/chat-app-nodejs"
+  ],
+  "links": [
+    { "label": "github.com/TuananhDo0308", "url": "https://github.com/TuananhDo0308" },
+    { "label": "portfolio", "url": "https://github.com/TuananhDo0308/TuananhDo_Portfolio" }
+  ]
+}
