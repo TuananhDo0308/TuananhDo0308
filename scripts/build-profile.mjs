@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readConfig } from './check-profile.mjs';
-import { readGameState, renderGameMarkdown, renderGameSvg } from './game-lib.mjs';
+import { renderPixelScene } from './pixel-scene.mjs';
 
 const WIDTH = 880;
 const CELL = 4; // px per dither cell; each dot is CELL - 1 wide
@@ -632,23 +632,9 @@ if ((config.experience?.length ?? 0) > 0 || (config.stack?.length ?? 0) > 0) {
 featured.forEach(({ repo, activity }, i) => write(`card-${i + 1}.svg`, card(i, repo, activity)));
 write('repos.svg', moreRepos(more));
 
-const gameState = readGameState('game.state.json');
 write(
-  'game.svg',
-  renderGameSvg(gameState, {
-    WIDTH,
-    colour,
-    FONTS,
-    mono,
-    sans,
-    fit,
-    hline,
-    vline,
-    esc,
-    dither,
-    valueNoise,
-    fieldAt,
-  })
+  'scene.svg',
+  renderPixelScene({ WIDTH, colour, FONTS, mono, hline, esc })
 );
 
 config.links.forEach((link, i) => write(`link-${i + 1}.svg`, chip(link)));
@@ -676,7 +662,7 @@ const readme = [
   '',
   `<a href="https://github.com/${config.username}?tab=repositories">${img('repos.svg', 'More repositories', 'width="100%"')}</a>`,
   '',
-  renderGameMarkdown(config.username, gameState, written['game.svg']),
+  `<p align="center"><picture>${img('scene.svg', 'Animated pixel-art Saigon night skyline', 'width="100%"')}</picture></p>`,
   '',
   `<p align="center">${config.links
     .map((link, i) => `<a href="${link.url}">${img(`link-${i + 1}.svg`, link.label, 'height="36"')}</a>`)
