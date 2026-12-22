@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readConfig } from './check-profile.mjs';
+import { readGameState, renderGameMarkdown, renderGameSvg } from './game-lib.mjs';
 
 const WIDTH = 880;
 const CELL = 4; // px per dither cell; each dot is CELL - 1 wide
@@ -105,6 +106,33 @@ async function contributionHistory(username) {
     if (count > 0) last = Math.max(last, time);
   }
   return { start, today, last, weeks, total };
+}
+
+/** Last-year stats and total stars earned across owned repositories. */
+async function userStats(username) {
+  const data = await graphql(
+    `query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          totalCommitContributions
+          totalPullRequestContributions
+          totalIssueContributions
+        }
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+          nodes { stargazerCount }
+        }
+      }
+    }`,
+    { login: username }
+  );
+  const cc = data.user.contributionsCollection;
+  const stars = data.user.repositories.nodes.reduce((sum, r) => sum + (r.stargazerCount ?? 0), 0);
+  return {
+    stars,
+    commits: cc.totalCommitContributions ?? 0,
+    prs: cc.totalPullRequestContributions ?? 0,
+    issues: cc.totalIssueContributions ?? 0,
+  };
 }
 
 const DAY = 86_400_000;
@@ -352,11 +380,12 @@ function svg(width, height, title, fonts, css, body) {
 
 const BAR = 36;
 
-function header(config, history) {
+function header(config, history, stats) {
   const { profile, username } = config;
   const BAND = 132;
-  const INFO = 172;
-  const height = BAND + INFO;
+  const INFO = 166;
+  const STATS = 78;
+  const height = BAND + INFO + STATS;
   let body = '';
 
   // Band: contributions per week since the account began, mirrored around
@@ -416,8 +445,68 @@ function header(config, history) {
   body += sans(24, BAND + 122, fit(profile.intro, WIDTH - 48, 17, sansWidth), { size: 17 });
   body += sans(24, BAND + 148, fit(profile.closing, WIDTH - 48, 15, sansWidth), { size: 15, fill: colour.quiet });
 
+  // Stats strip: 4 columns separated by hairlines.
+  const sy = BAND + INFO;
+  body += hline(0, WIDTH, sy);
+  const metrics = [
+    [stats.stars, 'stars earned'],
+    [stats.commits, 'commits, last year'],
+    [stats.prs, 'pull requests, last year'],
+    [stats.issues, 'issues opened, last year'],
+  ];
+  const colW = WIDTH / metrics.length;
+  metrics.forEach(([value, label], i) => {
+    const x = i * colW;
+    if (i > 0) body += vline(x, sy, sy + STATS);
+    body += `<text x="${x + 24}" y="${sy + 38}" font-family="Geist" font-weight="500" font-size="24" fill="${colour.ink}">${esc(
+      value.toLocaleString('en-US')
+    )}</text>`;
+    body += mono(x + 24, sy + 60, label, { size: 11, fill: colour.quiet });
+  });
+
   const title = `${profile.name} (@${username}). ${profile.intro}`;
   return svg(WIDTH, height, title, ['sans', 'mono', 'pixel'], headerCss(), body);
+}
+
+function experiencePanel(config) {
+  const items = config.experience ?? [];
+  const stack = config.stack ?? [];
+  const ROW = 64;
+  const STACK_H = stack.length > 0 ? 40 : 0;
+  const height = BAR + items.length * ROW + STACK_H;
+
+  let body = `<rect x="0" y="0" width="${WIDTH}" height="${BAR}" fill="${colour.surface}"/>`;
+  body += mono(16, 23, 'EXPERIENCE');
+  body += mono(WIDTH - 16, 23, `@${config.username}`, { size: 12, fill: colour.quiet, anchor: 'end' });
+  body += hline(0, WIDTH, BAR);
+
+  items.forEach((item, i) => {
+    const y = BAR + i * ROW;
+    if (i > 0) body += hline(0, WIDTH, y);
+    const dotFill = item.current ? colour.signal : colour.dotMid;
+    const dotCls = item.current ? ' class="pulse"' : '';
+    body += `<rect x="20" y="${y + 20}" width="6" height="6" fill="${dotFill}"${dotCls}/>`;
+    body += mono(38, y + 27, `${item.role}  @  ${item.company}`, { size: 13, fill: colour.ink });
+    body += mono(WIDTH - 20, y + 27, item.period, {
+      size: 11,
+      fill: item.current ? colour.signal : colour.quiet,
+      anchor: 'end',
+    });
+    body += sans(38, y + 48, fit(item.summary, WIDTH - 58, 13, sansWidth), { size: 13, fill: colour.quiet });
+  });
+
+  if (stack.length > 0) {
+    const sy = BAR + items.length * ROW;
+    body += hline(0, WIDTH, sy);
+    body += `<rect x="0" y="${sy + 1}" width="${WIDTH}" height="${STACK_H - 1}" fill="${colour.surface}"/>`;
+    body += mono(20, sy + 24, 'STACK', { size: 11, fill: colour.quiet });
+    body += mono(84, sy + 24, fit(stack.join('  ·  '), WIDTH - 104, 12), { size: 12, fill: colour.ink });
+  }
+
+  const css =
+    '@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.35}}.pulse{animation:pulse 2.2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.pulse{animation:none!important}}';
+  const title = `Experience: ${items.map(i => `${i.role} @ ${i.company}`).join(', ')}`;
+  return svg(WIDTH, height, title, ['sans', 'mono'], css, body);
 }
 
 function card(index, repo, activity) {
@@ -513,9 +602,14 @@ function chip(link) {
 const config = readConfig('profile.config.json');
 mkdirSync(OUT, { recursive: true });
 
-const repoData = async full => github(`/repos/${full}`);
-const [history, featured, more] = await Promise.all([
+const repoData = async full => {
+  const data = await github(`/repos/${full}`);
+  const override = config.descriptionOverrides?.[full];
+  return override ? { ...data, description: override } : data;
+};
+const [history, stats, featured, more] = await Promise.all([
   contributionHistory(config.username),
+  userStats(config.username),
   Promise.all(
     config.featured.map(async full => {
       const repo = await repoData(full);
@@ -531,9 +625,32 @@ const write = (file, content) => {
   written[file] = createHash('sha256').update(content).digest('hex').slice(0, 10);
 };
 
-write('header.svg', header(config, history));
+write('header.svg', header(config, history, stats));
+if ((config.experience?.length ?? 0) > 0 || (config.stack?.length ?? 0) > 0) {
+  write('experience.svg', experiencePanel(config));
+}
 featured.forEach(({ repo, activity }, i) => write(`card-${i + 1}.svg`, card(i, repo, activity)));
 write('repos.svg', moreRepos(more));
+
+const gameState = readGameState('game.state.json');
+write(
+  'game.svg',
+  renderGameSvg(gameState, {
+    WIDTH,
+    colour,
+    FONTS,
+    mono,
+    sans,
+    fit,
+    hline,
+    vline,
+    esc,
+    dither,
+    valueNoise,
+    fieldAt,
+  })
+);
+
 config.links.forEach((link, i) => write(`link-${i + 1}.svg`, chip(link)));
 // Panels the config no longer asks for, such as a removed link.
 for (const file of readdirSync(OUT)) {
@@ -551,10 +668,15 @@ const readme = [
   // so the header isn't a link.
   `<p align="center"><picture>${img('header.svg', `${config.profile.name} (@${config.username}). ${config.profile.intro}`, 'width="100%"')}</picture></p>`,
   '',
+  ...(written['experience.svg']
+    ? [`<p align="center"><picture>${img('experience.svg', 'Experience and Tech Stack', 'width="100%"')}</picture></p>`, '']
+    : []),
   cards.slice(0, 2).join(''),
   cards.slice(2).join(''),
   '',
   `<a href="https://github.com/${config.username}?tab=repositories">${img('repos.svg', 'More repositories', 'width="100%"')}</a>`,
+  '',
+  renderGameMarkdown(config.username, gameState, written['game.svg']),
   '',
   `<p align="center">${config.links
     .map((link, i) => `<a href="${link.url}">${img(`link-${i + 1}.svg`, link.label, 'height="36"')}</a>`)

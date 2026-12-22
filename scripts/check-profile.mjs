@@ -29,6 +29,23 @@ export function validateConfig(config) {
   for (const key of ['name', 'intro', 'closing']) {
     text(profile[key], `profile.${key}`);
   }
+  if (config.experience !== undefined) {
+    if (!Array.isArray(config.experience)) {
+      errors.push('experience must be an array');
+    } else {
+      config.experience.forEach((item, i) => {
+        text(item?.role, `experience[${i}].role`);
+        text(item?.company, `experience[${i}].company`);
+        text(item?.period, `experience[${i}].period`);
+        text(item?.summary, `experience[${i}].summary`);
+      });
+    }
+  }
+  if (config.stack !== undefined) {
+    if (!Array.isArray(config.stack) || config.stack.some(s => typeof s !== 'string' || s.trim() === '')) {
+      errors.push('stack must be an array of non-empty strings');
+    }
+  }
   repos(config.featured, 'featured', 4);
   repos(config.more, 'more', 4);
   if (

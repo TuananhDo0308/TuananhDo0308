@@ -2,15 +2,49 @@
   "username": "TuananhDo0308",
   "profile": {
     "name": "Anh Do Tran Tuan",
-    "intro": "Final-year IT student @HCMUE. Building with JS, React, Next.js, Spring Boot & AI agents.",
-    "closing": "Building products, AI workflows, and web experiences."
+    "intro": "Software Engineer @Gradion · Prev Intern @Bosch · Final-year IT @HCMUE.",
+    "closing": "Building full-stack web apps, 3D/AR experiences, and AI-driven tools."
   },
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "Gradion",
+      "period": "Present",
+      "summary": "Building production web applications & AI-driven engineering workflows.",
+      "current": true
+    },
+    {
+      "role": "Software Engineering Intern",
+      "company": "Bosch",
+      "period": "Intern",
+      "summary": "Built event applications and internal web tools."
+    },
+    {
+      "role": "IT Student & Researcher",
+      "company": "HCMUE",
+      "period": "Final-year",
+      "summary": "Research awardee & published · Built Viqium AI & Smart Nutrition."
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Spring Boot",
+    "Node.js",
+    "Three.js",
+    "AI Agents"
+  ],
   "featured": [
     "TuananhDo0308/RevealAR",
     "TuananhDo0308/factory",
     "belastrittmatter/Scylla",
     "TuananhDo0308/TuananhDo_Portfolio"
   ],
+  "descriptionOverrides": {
+    "TuananhDo0308/RevealAR": "60 FPS browser-based 3D spatial WebAR scanner for Vietnam landmarks with image-target tracking and interactive spatial cards.",
+    "TuananhDo0308/TuananhDo_Portfolio": "Interactive developer portfolio built with Next.js, TypeScript, Three.js 3D experiences, and Framer Motion."
+  },
   "more": [
     "TuananhDo0308/ar-spatial-cards",
     "TuananhDo0308/storybook-illustration-platform",
@@ -18,7 +52,7 @@
     "TuananhDo0308/chat-app-nodejs"
   ],
   "links": [
-    { "label": "github.com/TuananhDo0308", "url": "https://github.com/TuananhDo0308" },
-    { "label": "portfolio", "url": "https://github.com/TuananhDo0308/TuananhDo_Portfolio" }
+    { "label": "linkedin", "url": "https://www.linkedin.com/in/do-tran-tuan-anh-68b2a2317" },
+    { "label": "portfolio", "url": "https://portfolio-mu-ten-nry6uz3ecv.vercel.app" }
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "board": ["", "", "", "", "", "", "", "", ""],
+  "status": "playing",
+  "winner": null,
+  "winLine": null,
+  "lastMove": null,
+  "stats": {
+    "playerWins": 0,
+    "botWins": 0,
+    "draws": 0
+  },
+  "history": [
+    "Ready — click any square below to challenge the AI."
+  ]
+}
