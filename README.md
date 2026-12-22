@@ -3,25 +3,11 @@
 
 <p align="center"><picture><img src="./profile/experience.svg?v=c6be3f6f51" width="100%" alt="Experience and Tech Stack"></picture></p>
 
-<a href="https://github.com/TuananhDo0308/RevealAR"><img src="./profile/card-1.svg?v=6885520ead" width="50%" alt="RevealAR: 60 FPS browser-based 3D spatial WebAR scanner for Vietnam landmarks with image-target tracking and interactive spatial cards."></a><a href="https://github.com/TuananhDo0308/factory"><img src="./profile/card-2.svg?v=ddd205e5c3" width="50%" alt="factory: Multi-agent coding factory suites (Antigravity &amp; Claude Code) and Software Factory web control plane"></a>
+<a href="https://github.com/TuananhDo0308/RevealAR"><img src="./profile/card-1.svg?v=bb52d86da9" width="50%" alt="RevealAR: 60 FPS browser-based 3D spatial WebAR scanner for Vietnam landmarks with image-target tracking and interactive spatial cards."></a><a href="https://github.com/TuananhDo0308/factory"><img src="./profile/card-2.svg?v=ddd205e5c3" width="50%" alt="factory: Multi-agent coding factory suites (Antigravity &amp; Claude Code) and Software Factory web control plane"></a>
 <a href="https://github.com/belastrittmatter/Scylla"><img src="./profile/card-3.svg?v=17601eeab1" width="50%" alt="Scylla: Team calendar, meeting rooms, and task tracking in one place - with built-in MCP support for AI agents."></a><a href="https://github.com/TuananhDo0308/TuananhDo_Portfolio"><img src="./profile/card-4.svg?v=64387c7721" width="50%" alt="TuananhDo_Portfolio: Interactive developer portfolio built with Next.js, TypeScript, Three.js 3D experiences, and Framer Motion."></a>
 
 <a href="https://github.com/TuananhDo0308?tab=repositories"><img src="./profile/repos.svg?v=de32a4e2a9" width="100%" alt="More repositories"></a>
 
-<!-- GAME:START -->
-<p align="center"><picture><img src="./profile/game.svg?v=c09e5ab633" width="100%" alt="Playable Tic-Tac-Toe vs AI"></picture></p>
-
-<div align="center">
-
-| | **1** | **2** | **3** |
-| :---: | :---: | :---: | :---: |
-| **A** | [A1](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AA1&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**A1**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) | [A2](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AA2&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**A2**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) | [A3](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AA3&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**A3**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) |
-| **B** | [B1](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AB1&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**B1**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) | [B2](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AB2&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**B2**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) | [B3](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AB3&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**B3**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) |
-| **C** | [C1](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AC1&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**C1**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) | [C2](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AC2&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**C2**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) | [C3](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Amove%3AC3&body=Just%20click%20**Create**%20to%20place%20**X**%20on%20**C3**%20%E2%80%94%20GitHub%20Actions%20will%20update%20the%20board%20in%20~15%20seconds!) |
-
-Click any square above to play · [↺ New Game](https://github.com/TuananhDo0308/TuananhDo0308/issues/new?title=ttt%3Areset&body=Just%20click%20**Create**%20to%20reset%20the%20Tic-Tac-Toe%20board!)
-
-</div>
-<!-- GAME:END -->
+<p align="center"><picture><img src="./profile/scene.svg?v=4deae3369e" width="100%" alt="Animated pixel-art Saigon night skyline"></picture></p>
 
 <p align="center"><a href="https://www.linkedin.com/in/do-tran-tuan-anh-68b2a2317"><img src="./profile/link-1.svg?v=f01fe18d88" height="36" alt="linkedin"></a> <a href="https://portfolio-mu-ten-nry6uz3ecv.vercel.app"><img src="./profile/link-2.svg?v=a79bde2923" height="36" alt="portfolio"></a></p>
